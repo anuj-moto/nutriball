@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ShieldCheck, Sparkles, Truck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import WhatsAppCTA from '@/components/ui/WhatsAppCTA'
@@ -6,30 +5,6 @@ import SmileUnderline from '@/components/ui/SmileUnderline'
 import ladduImg from '@/assets/images/Laddu.png'
 
 export default function Hero() {
-  const imgRef = useRef(null)
-  const [reduced, setReduced] = useState(false)
-
-  useEffect(() => {
-    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  }, [])
-
-  useEffect(() => {
-    if (reduced) return
-    let raf
-    const onScroll = () => {
-      if (raf) return
-      raf = requestAnimationFrame(() => {
-        if (imgRef.current) {
-          const y = window.scrollY
-          imgRef.current.style.transform = `translate3d(0, ${y * -0.08}px, 0) rotate(${y * 0.015}deg)`
-        }
-        raf = null
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [reduced])
-
   return (
     <section className="relative bg-forest text-cream overflow-hidden paper-grain">
       {/* Decorative Hindi watermark */}
@@ -102,19 +77,10 @@ export default function Hero() {
               <div aria-hidden="true" className="absolute inset-[14%] rounded-full border border-turmeric/20" />
               <div aria-hidden="true" className="absolute inset-[22%] rounded-full border border-turmeric/15" />
               <img
-                ref={imgRef}
                 src={ladduImg}
                 alt="NutriBalls dry-fruit laddu — a handcrafted plant-based protein ball"
                 className="relative w-full h-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
-                style={{ willChange: 'transform' }}
               />
-              {/* Floating annotation chip */}
-              <div className="absolute -top-4 right-4 md:top-6 md:right-0 bg-cream text-forest px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.2em] shadow-lg rotate-[5deg]">
-                0% Added Sugar
-              </div>
-              <div className="absolute bottom-4 -left-2 md:bottom-10 md:left-0 bg-turmeric text-ink px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.2em] shadow-lg -rotate-[4deg]">
-                Plant Protein
-              </div>
             </div>
           </div>
         </div>
